@@ -25,10 +25,19 @@ Two options:
 `/api/ermald/catalog`, `/api/ermald/upload`, `/api/ermald/app/:file`. Uploads land in
 `Projects/ermald/uploads/` on the same server, so the repo is self-hosting already.
 
-**2. Anywhere else:** `file server/server.ts` is a single-file Bun server with the same API:
+**2. Render (one click):** this repo ships a `render.yaml` blueprint. On
+[render.com](https://render.com): **New + → Blueprint**, pick your fork of this
+repo, and Render builds the Bun server on Docker with a 1 GB persistent disk at
+`/data/uploads`. You get `https://<name>.onrender.com` serving the same API.
+`plan: starter` (~$7/mo) is always-on so uploads persist; `plan: free` sleeps
+after 15 idle minutes and loses uploads — fine for a trial. Point Ermald's About
+screen at your host (and add it to the app's `permissions.network` if it isn't
+covered yet), then seed packages from Ermald's Library tab.
+
+**3. Anywhere else:** `file server/server.ts` is a single-file Bun server with the same API:
 
 ```bash
-bun server.ts [port] [uploads-dir]     # defaults: 8080, ./uploads
+bun server.ts [port] [uploads-dir]     # defaults: $PORT or 8080, $UPLOAD_DIR or ./uploads
 ```
 
 Then point the app's About screen at `http://your-host/api/ermald`

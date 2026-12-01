@@ -1,0 +1,16 @@
+# Deploy your own Ermald repo on Render: New + -> Blueprint, pick this repo.
+# plan: starter is always-on with the persistent disk; set plan: free to try
+# it out (free services sleep after 15 idle minutes and lose uploads).
+services:
+  - type: web
+    name: ermald-repo
+    runtime: docker
+    plan: starter
+    healthCheckPath: /api/ermald/catalog
+    envVars:
+      - key: UPLOAD_DIR
+        value: /data/uploads
+    disk:
+      name: ermald-uploads
+      mountPath: /data/uploads
+      sizeGB: 1

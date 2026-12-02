@@ -1,17 +1,18 @@
 {
-  "id": "com.ermald.store",
+  "id": "com.ermald",
   "name": "Ermald",
   "version": "1.4",
-  "build": 6,
+  "build": 7,
   "minSpring": 12,
-  "genre": "Utilities",
-  "description": "A community store for Spring .sapp packages. Anyone can upload, anyone can download.",
+  "genre": "Stores",
+  "description": "Store-like Spring App for getting Spring Apps. Development build.",
   "statusBarStyle": "default",
   "tallScreen": true,
   "permissions": {
     "network": [
       "*.zo.space",
-      "*.zo.computer"
+      "*.zo.computer",
+      "*.onrender.com"
     ]
   }
 }
